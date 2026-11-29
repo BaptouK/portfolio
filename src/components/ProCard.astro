@@ -6,7 +6,7 @@ interface Props { projet: Projet }
 const { id, data } = Astro.props.projet;
 ---
 <a class="procard" href={`/projets/${id}/`}>
-  <span class="kind">{data.role}{data.periode && ` · ${data.periode}`}</span>
+  <span class="kind">{data.role}{data.periode && `, ${data.periode.charAt(0).toLowerCase()}${data.periode.slice(1)}`}</span>
   <span class="pn">{data.nom}</span>
   <p class="what">{data.phrase}</p>
   <span class="more">Ce que j'y fais <span class="arr">→</span></span>
