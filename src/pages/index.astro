@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import ProCard from '../components/ProCard.astro';
+import ProjectRow from '../components/ProjectRow.astro';
+import CopyEmail from '../components/CopyEmail.astro';
+import Mark from '../components/Mark.astro';
+import Technos from '../components/Technos.astro';
+import { token } from '../lib/tokens';
+import { getProjets, pro, logiciels, aussi } from '../lib/projets';
+import { CONTACT, DISPONIBLE } from '../config';
+
+const all = await getProjets();
+const pros = pro(all);
+const softs = logiciels(all);
+const others = aussi(all);
+---
+<Base title="Baptiste Dupuis, développeur Full-Stack" description="Les logiciels que je construis, en alternance, en freelance et sur mon temps libre.">
+  <Nav hasPro={pros.length > 0} />
+  <main>
+    <section class="hero">
+      <div class="wrap texture">
+        <div class="hero-grid">
+          <div>
+            {DISPONIBLE && <p class="open">Ouvert à de nouvelles missions</p>}
+            <h1 class="name">Baptiste Dupuis</h1>
+            <p class="role">Développeur <span class="kw">Full-Stack</span>. Alternant chez Netir, <span class="kw">freelance</span> à côté. Nantes.</p>
+            <div class="actions">
+              <a class="btn primary" href="#projets">Voir mes projets</a>
+              <a class="btn" href="#contact">Me proposer une mission</a>
+            </div>
+          </div>
+          <!-- Phones hide the photo (regles/06 §5): the <source> only matches where it is shown, so a
+               phone never downloads it. 761px mirrors the 760px container query of global.css (an e2e test
+               locks the pair). The query measures body, so with a classic scrollbar a window of
+               761 to ~775px downloads the photo while hiding it: accepted, desktop only. -->
+          <div class="photo">
+            <picture>
+              <source media="(min-width: 761px)" srcset="/photo/baptiste.webp" />
+              <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Baptiste Dupuis" width="675" height="900" />
+            </picture>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {pros.length > 0 && (
+      <section id="pro">
+        <div class="wrap">
+          <p class="label">Missions</p>
+          <h2>Ce que je fais pour d'autres</h2>
+          <div class="pro">{pros.map(p => <ProCard projet={p} />)}</div>
+        </div>
+      </section>
+    )}
+
+    <section id="projets">
+      <div class="wrap">
+        <p class="label">Mes projets</p>
+        <h2>Ce que je construis pour moi</h2>
+        <div class="index">{softs.map(p => <ProjectRow projet={p} />)}</div>
+        {others.length > 0 && (
+          <ul class="aussi" aria-label="Aussi">
+            {others.map(p => (
+              <li><strong>{p.data.nom}</strong>{p.data.note && `, ${p.data.note}`}{p.data.statut === 'bientot' && <span class="soon">bientôt</span>}</li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </section>
+
+    <Technos />
+
+    <!-- Contact and footer share one screen, so the "Contact" links land on a full view (exploration 5, variant C). -->
+    <div class="fin">
+    <section id="contact">
+      <div class="wrap">
+        <p class="label">Contact</p>
+        <div class="contact">
+          <p class="big">Un logiciel à construire ou à reprendre ? <a class="talk" href={`mailto:${CONTACT.email}`}>Parlons-en.</a></p>
+          <div class="links">
+            <CopyEmail email={CONTACT.email} />
+            <a href={CONTACT.linkedin}><span>LinkedIn</span><span class="k">↗</span></a>
+            <a href={CONTACT.github}><span>GitHub</span><span class="k">↗</span></a>
+            <a href={CONTACT.cv}><span>CV en PDF</span><span class="k">télécharger</span></a>
+          </div>
+        </div>
+        <div class="sign">
+          <p><span class="kw">Sérieux</span> dans ce que je livre, <span class="kw">curieux</span> de ce qui vient.</p>
+          <Mark color={token('--perso')} size={168} />
+        </div>
+      </div>
+    </section>
+    <Footer />
+    </div>
+  </main>
+</Base>

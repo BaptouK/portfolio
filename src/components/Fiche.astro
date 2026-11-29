@@ -1,0 +1,17 @@
+---
+import type { Projet } from '../lib/projets';
+
+interface Props { projet: Projet }
+const { data } = Astro.props.projet;
+const periode = data.periode ?? data.annee;
+---
+<aside class="fiche">
+  <dl>
+    <div><dt>{data.type === 'pro' ? 'Rôle' : 'Type'}</dt><dd>{data.type === 'pro' ? data.role : data.genre}</dd></div>
+    {periode && <div><dt>Période</dt><dd>{periode}</dd></div>}
+    {data.stack.length > 0 && <div><dt>Stack</dt><dd class="stack">{data.stack.map(s => <span>{s}</span>)}</dd></div>}
+    {data.liens.length > 0 && (
+      <div><dt>Liens</dt><dd class="liens">{data.liens.map(l => <a href={l.url} rel="noopener">{l.label} ↗</a>)}</dd></div>
+    )}
+  </dl>
+</aside>

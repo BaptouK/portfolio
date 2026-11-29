@@ -1,0 +1,62 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import Mark from '../../components/Mark.astro';
+import Fiche from '../../components/Fiche.astro';
+import { getProjets, pages, pro, type Projet } from '../../lib/projets';
+
+export async function getStaticPaths() {
+  const all = await getProjets();
+  const list = pages(all);
+  const hasPro = pro(all).length > 0;
+  return list.map((projet, i) => ({
+    params: { id: projet.id },
+    props: { projet, next: list[(i + 1) % list.length], hasPro },
+  }));
+}
+
+interface Props { projet: Projet; next: Projet; hasPro: boolean }
+const { projet, next, hasPro } = Astro.props;
+const { data } = projet;
+const { Content } = await render(projet);
+const kind = data.type === 'pro' ? [data.role, data.periode].filter(Boolean).join(' · ') : [data.genre, data.annee].filter(Boolean).join(' · ');
+---
+<Base title={`${data.nom}, Baptiste Dupuis`} description={data.phrase ?? data.nom}>
+  <Nav hasPro={hasPro} />
+  <main class="wrap projet">
+    <a class="back" href={data.type === 'pro' ? '/#pro' : '/#projets'}>← Tous les projets</a>
+    <header class="phead">
+      {data.couleur && <Mark color={data.couleur} glyph={data.glyphe} size={72} />}
+      <h1>{data.nom}</h1>
+    </header>
+    <p class="ptag">{kind}</p>
+    <p class="pitch">{data.phrase}</p>
+
+    {data.capture
+      ? <img class="capture" src={data.capture} alt={`Capture d'écran de ${data.nom}`} loading="eager" />
+      : data.chiffre && (
+        <div class="chiffre"><span class="fig">{data.chiffre.valeur}</span><p>{data.chiffre.texte}</p></div>
+      )}
+
+    <div class="pbody">
+      <article class="sections"><Content /></article>
+      <Fiche projet={projet} />
+    </div>
+
+    <!-- Every project page ends on a way to get in touch, before moving on (exploration 7). -->
+    <div class="cta-line">
+      <p>Un logiciel à construire ou à reprendre ?</p>
+      <a href="/#contact">Parlons-en <span class="arr">→</span></a>
+    </div>
+
+    {next.id !== projet.id && (
+      <nav class="suite" aria-label="Projet suivant">
+        <a class="home" href="/"><span class="k">← Retour</span><span class="v">Accueil</span></a>
+        <a class="next" href={`/projets/${next.id}/`}><span class="k">Projet suivant →</span><span class="v">{next.data.nom}</span></a>
+      </nav>
+    )}
+  </main>
+  <Footer />
+</Base>

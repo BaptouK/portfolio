@@ -1,0 +1,28 @@
+---
+interface Props { email: string }
+const { email } = Astro.props;
+---
+<button type="button" class="copy" data-copy={email}>
+  <span class="addr">{email}</span><span class="k">copier</span>
+</button>
+
+<script>
+  // Without a clipboard (non-secure origin,
+  // permission refused), select the address so the visitor can copy it by hand.
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('button.copy')) {
+    const label = btn.querySelector('.k')!;
+    const addr = btn.querySelector('.addr')!;
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy!);
+        label.textContent = 'copié';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(addr);
+        getSelection()?.removeAllRanges();
+        getSelection()?.addRange(range);
+        label.textContent = "sélectionnez l'adresse";
+      }
+    });
+  }
+</script>

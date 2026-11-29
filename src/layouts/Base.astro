@@ -1,0 +1,42 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- Runs before the stylesheet so the first paint already has the right theme: the visitor's
+         stored choice, else the system's. Without JS the page stays light, the reference theme. -->
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const mq = matchMedia('(prefers-color-scheme: dark)');
+        const valid = (t) => (t === 'dark' || t === 'light' ? t : null);
+        const stored = () => { try { return valid(localStorage.getItem('theme')); } catch { return null; } };
+        // Stored choice, else a choice made on this page while storage is unavailable (set by
+        // Nav.astro), else the system.
+        const apply = () => { root.dataset.theme = stored() ?? valid(root.dataset.themeChoice) ?? (mq.matches ? 'dark' : 'light'); };
+        apply();
+        mq.addEventListener('change', apply);
+        // A page restored by Back/Forward, or a choice made in another tab, must be read again.
+        addEventListener('pageshow', (e) => { if (e.persisted) apply(); });
+        addEventListener('storage', (e) => { if (e.key === 'theme') apply(); });
+      })();
+    </script>
+    <!-- Tokens are a verbatim copy of the da repo (scripts/sync-da.sh), loaded as-is. -->
+    <link rel="stylesheet" href="/da/tokens.css" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

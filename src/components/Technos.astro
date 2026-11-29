@@ -1,0 +1,25 @@
+---
+import { TECHNOS } from '../lib/technos';
+import { themedColours } from '../lib/themed';
+
+// Brand colours, adjusted to 3:1 on each theme's background like the logo corners (regles/03 §4):
+// black brands (Rust, Angular, Java, Next.js) lighten on dark, pale ones (React, Linux) darken on light.
+const logos = TECHNOS.map(({ name, icon }) => ({
+  name,
+  path: icon.path,
+  colours: themedColours(`#${icon.hex}`, 'b'),
+}));
+---
+<section id="technos">
+  <div class="wrap">
+    <p class="label">Technos</p>
+    <h2>Mes technologies</h2>
+    <ul class="logos">
+      {logos.map(l => (
+        <li title={l.name} style={l.colours}>
+          <svg viewBox="0 0 24 24" width="28" height="28" role="img" aria-label={l.name}><path d={l.path} /></svg>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

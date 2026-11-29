@@ -1,0 +1,211 @@
+/* Layout of regles/06-portfolio.md. Colours, fonts, radius and grid come from /da/tokens.css. */
+*, *::before, *::after { box-sizing: border-box; }
+/* Sticky nav height plus its 1px border: anchors stop below it instead of under it. */
+:root { --nav-h: 65px; }
+html { -webkit-font-smoothing: antialiased; background: var(--bg); scroll-padding-top: var(--nav-h); }
+body {
+  margin: 0; color: var(--ink); background: var(--bg);
+  font: 400 1rem/var(--leading-text) var(--f-text);
+  /* Size container: phone rules follow the page width. */
+  container-type: inline-size;
+  transition: background-color 250ms ease, color 250ms ease;
+}
+a { color: inherit; }
+img { max-width: 100%; }
+
+.wrap { max-width: calc(var(--grid-max) + 48px); margin: 0 auto; padding: 0 24px; }
+/* The visible grid, as a light dot field on the 24px gutter pitch (exploration 6, regles/04 §2). */
+.texture {
+  background-image: radial-gradient(circle, var(--dot) 1px, transparent 1.3px);
+  background-size: var(--grid-gutter) var(--grid-gutter);
+  background-origin: content-box; background-clip: content-box;
+}
+/* Logo corner, adjusted per theme by Mark.astro (--cl light, --cd dark). */
+.mark .corner { stroke: var(--cl); }
+:root[data-theme="dark"] .mark .corner { stroke: var(--cd); }
+/* One small-caps label style for section labels, card kinds, page tags and fiche terms. */
+.label, .procard .kind, .ptag, .fiche dt { font-weight: 600; font-size: .72rem; line-height: 1.2; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.label { margin: 0 0 20px; }
+/* A touch of cobalt under each section label: one gutter wide, as thick as the project strokes. */
+.label::after { content: ""; display: block; width: var(--grid-gutter); height: 3px; margin-top: 10px; background: var(--perso); }
+
+@container (max-width: 760px) {
+  .wrap { padding: 0 16px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after, body { transition: none !important; } }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: .92rem; padding: 10px 16px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--bg); color: var(--ink); text-decoration: none; cursor: pointer; transition: transform 100ms ease-out; }
+.btn:active { transform: scale(.97); }
+.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.arr { display: inline-block; transition: transform 200ms ease, color 200ms ease; }
+.btn.outline { border-color: var(--ink); }
+/* Press feedback on everything clickable, not only buttons (apple-design §1). */
+.row, .links > :is(a, button), .suite a, .cta-line a { transition: transform 100ms ease-out; }
+.links > :is(a, button):active, .suite a:active, .cta-line a:active { transform: scale(.97); }
+.row:active, .procard:active { transform: scale(.99); }
+:focus-visible { outline: 2px solid var(--perso); outline-offset: 2px; }
+/* Key words in cobalt (exploration 7): --perso-text stays at 4.5:1 in both themes. */
+.kw { color: var(--perso-text); }
+
+/* Navigation */
+nav.top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(16px) saturate(180%); -webkit-backdrop-filter: blur(16px) saturate(180%); border-bottom: 1px solid var(--line); transition: border-color 200ms ease; }
+/* Nav.astro sets .scrolled; without JS (no data-theme) the divider simply stays. */
+:root[data-theme] nav.top:not(.scrolled) { border-bottom-color: transparent; }
+svg.mark { color: var(--ink); flex: none; }
+nav.top .wrap { display: flex; align-items: center; justify-content: space-between; height: calc(var(--nav-h) - 1px); }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -.02em; text-decoration: none; }
+nav.top ul { list-style: none; display: flex; align-items: center; gap: 28px; margin: 0; padding: 0; font-size: .92rem; }
+nav.top ul a:not(.btn) { text-decoration: none; color: var(--muted); }
+nav.top ul a:not(.btn):hover { color: var(--ink); }
+.theme { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border: 1px solid var(--line); border-radius: var(--radius); background: none; color: var(--ink); cursor: pointer; transition: transform 100ms ease-out; }
+.theme:active { transform: scale(.94); }
+/* data-theme only exists once the head script of Base.astro ran: without JS the button would do nothing. */
+:root:not([data-theme]) nav.top .th { display: none; }
+
+section { padding: 72px 0; border-bottom: 1px solid var(--line); }
+h2 { font: 700 2.1rem/1.1 var(--f-text); letter-spacing: -.03em; margin: 0 0 32px; }
+
+/* Hero (regles/06 §2.1) */
+.hero { padding: 96px 0 88px; }
+.hero-grid { display: grid; grid-template-columns: 1fr minmax(220px, 30%); gap: 48px; align-items: end; }
+.open { display: inline-flex; align-items: center; gap: 12px; font-weight: 600; font-size: 1.05rem; margin: 0 0 28px; }
+.open::before { content: ""; width: 10px; height: 10px; background: var(--perso); }
+.name { font-weight: 700; font-size: clamp(3rem, 9cqi, 7.5rem); line-height: .95; letter-spacing: var(--track-display); margin: 0 0 24px; }
+.role { font-size: clamp(1.2rem, 2.2cqi, 1.6rem); color: var(--muted); margin: 0 0 36px; max-width: 40ch; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.photo { aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden; }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+
+/* Pro cards */
+.pro { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.procard { display: grid; gap: 14px; padding: 32px; border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; transition: border-color 150ms ease, transform 100ms ease-out; }
+.procard:hover { border-color: var(--ink); }
+.procard .pn { font-weight: 700; font-size: 2rem; line-height: 1; letter-spacing: -.03em; }
+.procard .what { color: var(--muted); margin: 0; }
+.procard .more { font-weight: 600; font-size: .92rem; display: inline-flex; gap: 8px; align-items: center; }
+.procard:hover .arr { transform: translateX(4px); }
+
+/* Software index */
+/* --c: the project's colour adjusted for the current theme (set per row by ProjectRow.astro). */
+.row { --c: var(--cl); position: relative; display: grid; grid-template-columns: 56px minmax(140px, 1.1fr) 2fr 70px 24px; gap: 24px; align-items: center; padding: 22px 0; border-top: 1px solid var(--line); text-decoration: none; }
+.row:last-child { border-bottom: 1px solid var(--line); }
+.row .rn { font-weight: 700; font-size: 1.5rem; letter-spacing: -.03em; }
+.row .rd, .row .ry { color: var(--muted); }
+.row .ry { font-size: .9rem; text-align: right; font-variant-numeric: tabular-nums; }
+:root[data-theme="dark"] .row { --c: var(--cd); }
+/* The project's colour as a stroke over its logo, like the corner over the frame (exploration 6). */
+.row::before { content: ""; position: absolute; left: 0; top: -1px; width: 56px; height: 3px; background: var(--c); }
+.row:hover .rn { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; text-decoration-color: var(--c); }
+/* On hover the arrow makes the logo's step aside (+6, -6), in the project's colour. */
+.row:hover .arr { transform: translate(6px, -6px); color: var(--c); }
+.aussi { list-style: none; margin: 48px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 28px; color: var(--muted); }
+.aussi::before { content: "Aussi :"; }
+.aussi strong { color: var(--ink); font-weight: 600; }
+.soon { font-size: .78rem; border: 1px solid var(--line); border-radius: var(--radius); padding: 1px 6px; margin-left: 6px; }
+
+/* Tools (exploration 8): small logos in brand colours, the name in a tooltip and for screen readers. */
+.logos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 20px 28px; }
+.logos li { --b: var(--bl); display: flex; }
+:root[data-theme="dark"] .logos li { --b: var(--bd); }
+.logos svg { display: block; fill: var(--b); transition: transform 200ms ease; }
+.logos li:hover svg { transform: translateY(-2px); }
+
+/* Contact */
+/* Contact and footer fill at least one screen under the nav: without room below, the "Contact"
+   links stopped mid-screen. The positioning line and the mark close that screen (regles/06 §2 point 6). */
+.fin { min-height: calc(100svh - var(--nav-h)); display: flex; flex-direction: column; }
+#contact { flex: 1; display: flex; flex-direction: column; padding-bottom: 40px; }
+#contact > .wrap { flex: 1; display: flex; flex-direction: column; width: 100%; }
+.sign { margin-top: auto; padding-top: 64px; display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: end; }
+.sign p { margin: 0; font-weight: 700; font-size: clamp(1.6rem, 3.6cqi, 2.8rem); line-height: 1.08; letter-spacing: -.035em; color: var(--muted); max-width: 22ch; }
+.sign svg { width: clamp(96px, 14cqi, 168px); height: auto; display: block; }
+.contact { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: end; }
+.contact .big { font-weight: 700; font-size: clamp(2rem, 5cqi, 3.6rem); line-height: var(--leading-display); letter-spacing: var(--track-display); margin: 0; }
+/* Only links and the copy button: an inline <script> also lands in .links and must stay hidden. */
+.links > :is(a, button) { display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; padding: 16px 0; border: 0; border-top: 1px solid var(--line); background: none; font: inherit; color: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.links { border-bottom: 1px solid var(--line); }
+.links .k { color: var(--muted); font-size: .85rem; white-space: nowrap; }
+.links .addr { overflow-wrap: anywhere; user-select: all; }
+/* The address is the contact's main way in: larger, in cobalt, its copy action a small button. */
+.links .copy { flex-wrap: wrap; padding: 20px 0; }
+.links .copy .addr { font-weight: 600; font-size: clamp(1.05rem, 2cqi, 1.3rem); letter-spacing: -.01em; color: var(--perso-text); }
+.links .copy .k { color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 10px; }
+.contact .big a.talk { color: var(--perso-text); text-decoration-line: underline; text-decoration-thickness: 4px; text-underline-offset: .12em; }
+.contact .big a.talk:hover { text-decoration-thickness: 6px; }
+footer { padding: 28px 0 40px; color: var(--muted); font-size: .85rem; }
+
+@container (max-width: 760px) {
+  nav.top ul li:not(.cta):not(.th) { display: none; }
+  nav.top ul { gap: 12px; }
+  .hero { padding: 64px 0 56px; }
+  section { padding: 56px 0; }
+  .hero-grid, .pro, .contact, .sign { grid-template-columns: 1fr; }
+  .sign { gap: 24px; padding-top: 48px; }
+  /* No photo on a phone: the name opens the page (regles/06 §5). */
+  .hero-grid .photo { display: none; }
+  .aussi { flex-direction: column; gap: 8px; }
+  .aussi::before { content: "Aussi"; font-weight: 600; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 4px; }
+  .row { grid-template-columns: 40px 1fr 20px; gap: 6px 16px; }
+  .row::before { width: 40px; }
+  .row .rd { grid-column: 2 / 4; grid-row: 2; font-size: .92rem; }
+  .row .ry { display: none; }
+  .row .arr { grid-column: 3; grid-row: 1; }
+}
+
+/* Project page (regles/06 §3) */
+.projet { padding-top: 56px; padding-bottom: 72px; }
+.back { display: inline-flex; color: var(--muted); text-decoration: none; font-size: .92rem; margin-bottom: 40px; }
+.back:hover { color: var(--ink); }
+.phead { display: flex; align-items: center; gap: 24px; margin-bottom: 18px; flex-wrap: wrap; }
+.phead h1, .notfound { font-weight: 700; font-size: clamp(2.6rem, 7cqi, 5.5rem); line-height: 1; letter-spacing: var(--track-display); margin: 0; }
+.ptag { margin: 0 0 12px; }
+.pitch { font-size: clamp(1.2rem, 2.2cqi, 1.55rem); color: var(--muted); max-width: 40ch; margin: 0 0 20px; }
+.capture { display: block; width: 100%; margin: 48px 0 8px; border: 1px solid var(--line); border-radius: var(--radius); }
+.chiffre { margin: 48px 0 8px; padding: 40px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: center; }
+.chiffre .fig { font-weight: 700; font-size: clamp(3rem, 7cqi, 5rem); letter-spacing: var(--track-display); line-height: 1; }
+.chiffre p { margin: 0; color: var(--muted); max-width: 46ch; }
+.pbody { display: grid; grid-template-columns: 1fr 300px; gap: 56px; margin-top: 32px; }
+/* Sections are the Markdown "##" headings, numbered by CSS so the text stays plain. */
+.sections { counter-reset: sect; }
+.sections h2 { counter-increment: sect; font-weight: 600; font-size: 1.3rem; letter-spacing: -.02em; line-height: 1.2; margin: 0; padding: 28px 0 10px 80px; border-top: 1px solid var(--line); position: relative; }
+.sections h2::before { content: counter(sect, decimal-leading-zero); position: absolute; left: 0; color: var(--muted); font-weight: 600; }
+.sections > :not(h2) { margin: 0 0 12px 80px; max-width: 62ch; }
+.sections ul { padding-left: 1.1em; }
+.fiche { align-self: start; position: sticky; top: calc(var(--nav-h) + 32px); border: 1px solid var(--line); border-radius: var(--radius); }
+.fiche dl { margin: 0; }
+.fiche div { padding: 14px 18px; border-top: 1px solid var(--line); }
+.fiche div:first-child { border-top: 0; }
+.fiche dt { margin-bottom: 4px; }
+.fiche dd { margin: 0; }
+.fiche .stack, .fiche .liens { display: flex; flex-wrap: wrap; gap: 6px 12px; }
+.fiche .stack span { font-size: .82rem; border: 1px solid var(--line); border-radius: var(--radius); padding: 2px 7px; }
+/* Contact line at the end of a project page, before "Projet suivant" (exploration 7). */
+.cta-line { margin-top: 64px; padding: 24px 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.cta-line p { margin: 0; font-weight: 700; font-size: clamp(1.4rem, 3cqi, 2rem); letter-spacing: -.03em; }
+.cta-line a { font-weight: 600; text-decoration: none; display: inline-flex; gap: 8px; align-items: center; color: var(--perso-text); }
+.cta-line a:hover .arr { transform: translate(6px, -6px); }
+.cta-line + .suite { margin-top: 0; }
+.suite { display: flex; justify-content: space-between; gap: 16px; margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--ink); }
+.suite a { text-decoration: none; display: grid; }
+.suite .next { text-align: right; }
+.suite .k { color: var(--muted); font-size: .85rem; }
+.suite .v { font-weight: 700; font-size: 1.4rem; letter-spacing: -.02em; }
+
+@container (max-width: 760px) {
+  .pbody, .chiffre { grid-template-columns: 1fr; }
+  .chiffre { padding: 28px; }
+  .fiche { position: static; }
+  .sections h2 { padding-left: 0; padding-top: 44px; }
+  .sections h2::before { top: 16px; }
+  .sections > :not(h2) { margin-left: 0; }
+}
+
+/* System accessibility settings (apple-design §14). */
+@media (prefers-reduced-transparency: reduce) {
+  nav.top { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+/* html:root[data-theme] outranks the dark block of tokens.css, whichever stylesheet loads last. */
+@media (prefers-contrast: more) {
+  html:root, html:root[data-theme] { --muted: color-mix(in srgb, var(--ink) 82%, var(--bg)); --line: color-mix(in srgb, var(--ink) 45%, var(--bg)); }
+}

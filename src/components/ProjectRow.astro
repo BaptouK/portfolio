@@ -1,0 +1,17 @@
+---
+import Mark from './Mark.astro';
+import { themedColours } from '../lib/themed';
+import type { Projet } from '../lib/projets';
+
+interface Props { projet: Projet }
+const { id, data } = Astro.props.projet;
+// Same adjusted colour as the logo corner, for the stroke above it and the hover (regles/03 §4).
+const colours = themedColours(data.couleur!, 'c');
+---
+<a class="row" href={`/projets/${id}/`} style={colours}>
+  <Mark color={data.couleur!} glyph={data.glyphe} size={44} />
+  <span class="rn">{data.nom}</span>
+  <span class="rd">{data.phrase}</span>
+  <span class="ry">{data.annee ?? ''}</span>
+  <span class="arr">→</span>
+</a>
