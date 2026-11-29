@@ -7,6 +7,7 @@ annee: 2026
 phrase: L'automate cellulaire de Conway en C++, avec une interface graphique pour dessiner, lancer et sauvegarder ses grilles.
 stack: [C++, SFML, CMake]
 couleur: "#9333EA"
+glyphe: jeu-de-la-vie
 capture: /captures/jeu-de-la-vie.webp
 liens:
   - { label: Code source, url: "https://github.com/BaptouK/game_of_life" }

@@ -6,6 +6,7 @@ ordre: 30
 phrase: Des combats Pokémon en ligne entre deux joueurs, en temps réel, avec une analyse de la partie.
 stack: [Angular, TypeScript, Java Spring, MongoDB, Node.js]
 couleur: "#D23F3F"
+glyphe: pokerixe
 capture: /captures/pokerixe.webp
 liens:
   - { label: Démo, url: "https://pokerixe.baptouk.live/" }

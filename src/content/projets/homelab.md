@@ -7,6 +7,7 @@ ordre: 40
 phrase: Un vieux PC portable devenu serveur, qui tourne jour et nuit et héberge les services que j'utilise au quotidien.
 stack: [Proxmox, Docker, Traefik, WireGuard, Cloudflare, Debian]
 couleur: "#12A150"
+glyphe: homelab
 ---
 
 ## Le contexte
