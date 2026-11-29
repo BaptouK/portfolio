@@ -10,7 +10,7 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "test:build": "node --test --test-concurrency=1 tests/build/",
+    "test:build": "node --test --test-concurrency=1 \"tests/build/*.test.mjs\"",
     "test:e2e": "docker run --rm -v \"$PWD\":/w -w /w mcr.microsoft.com/playwright:v1.60.0-noble npx playwright test"
   },
   "dependencies": {
