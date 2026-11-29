@@ -3,7 +3,7 @@ nom: Jeu de la vie
 type: perso
 statut: publie
 ordre: 50
-annee: 2026
+annee: 2025
 phrase: L'automate cellulaire de Conway en C++, avec une interface graphique pour dessiner, lancer et sauvegarder ses grilles.
 stack: [C++, SFML, CMake]
 couleur: "#9333EA"

@@ -4,6 +4,7 @@ type: perso
 genre: Infrastructure personnelle
 statut: publie
 ordre: 40
+periode: Depuis 2024
 phrase: Un vieux PC portable devenu serveur, qui tourne jour et nuit et héberge les services que j'utilise au quotidien.
 stack: [Proxmox, Docker, Traefik, WireGuard, Cloudflare, Debian]
 couleur: "#12A150"

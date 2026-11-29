@@ -21,7 +21,7 @@ interface Props { projet: Projet; next: Projet; hasPro: boolean }
 const { projet, next, hasPro } = Astro.props;
 const { data } = projet;
 const { Content } = await render(projet);
-const kind = data.type === 'pro' ? [data.role, data.periode].filter(Boolean).join(' · ') : [data.genre, data.annee].filter(Boolean).join(' · ');
+const kind = data.type === 'pro' ? [data.role, data.periode].filter(Boolean).join(' · ') : [data.genre, data.periode ?? data.annee].filter(Boolean).join(' · ');
 ---
 <Base title={`${data.nom}, Baptiste Dupuis`} description={data.phrase ?? data.nom}>
   <Nav hasPro={hasPro} />

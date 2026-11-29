@@ -3,6 +3,7 @@ nom: PokéRixe
 type: perso
 statut: publie
 ordre: 30
+annee: 2025
 phrase: Des combats Pokémon en ligne entre deux joueurs, en temps réel, avec une analyse de la partie.
 stack: [Angular, TypeScript, Java Spring, MongoDB, Node.js]
 couleur: "#D23F3F"
