@@ -3,7 +3,7 @@ nom: Netir
 type: pro
 statut: publie
 ordre: 10
-role: Ingénieur full-stack en alternance chez NoBullshit Collective
+role: Développeur Full-Stack en alternance chez NoBullshit Collective
 periode: Depuis septembre 2026
 phrase: Netir met en relation freelances, clients, apporteurs d'affaires et mentors. Je conçois des outils et je les emmène jusqu'en production.
 stack:
@@ -29,7 +29,7 @@ liens:
 ## Le contexte
 
 NoBullshit Collective édite Netir, une plateforme qui met en relation freelances,
-clients, apporteurs d'affaires et mentors. J'y suis ingénieur full-stack en alternance
+clients, apporteurs d'affaires et mentors. J'y suis développeur full-stack en alternance
 depuis septembre 2026 : je conçois une solution, je la développe et je l'emmène jusqu'en
 production.
 
