@@ -2,11 +2,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildWithFixture } from './fixture-build.mjs';
 
-test('schema rejects a published client project without visual', () => {
-  const r = buildWithFixture('invalid-no-visual.md');
-  assert.notEqual(r.status, 0, 'build should fail');
-  assert.match(r.output, /invalid-no-visual/);
-  assert.match(r.output, /capture|chiffre/);
+// A pro page may open on its name and phrase alone when there is neither a public capture nor a
+// figure to show (Netir, regles/06 §3, 2026-12-01).
+test('schema accepts a published client project without visual', () => {
+  const r = buildWithFixture('valid-pro-no-visual.md');
+  assert.equal(r.status, 0, r.output.slice(-800));
 });
 
 test('schema rejects a DA mark on a pro project', () => {

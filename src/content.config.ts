@@ -11,7 +11,6 @@ import { token } from './lib/tokens';
  * - a pro project (employer, client) never carries the DA mark (regles/06-portfolio.md §4);
  * - a published software of Baptiste has its colour, never the reserved personal one;
  * - a published pro project names Baptiste's role;
- * - a published page opens on a capture or a strong figure (regles/06-portfolio.md §3).
  */
 const projets = defineCollection({
   // Drafts live in brouillons/ (git-ignored); the id drops the folder so a page keeps its URL when published.
@@ -55,10 +54,6 @@ const projets = defineCollection({
       }
       if (p.type === 'perso' && p.statut === 'publie' && !p.couleur) {
         ctx.addIssue({ code: 'custom', path: ['couleur'], message: 'un logiciel publié doit avoir sa couleur' });
-      }
-      // Baptiste's own software shows its logo at the top; it may wait for its capture (Pilot, 2026-11-29).
-      if (p.type === 'pro' && p.statut === 'publie' && !p.capture && !p.chiffre) {
-        ctx.addIssue({ code: 'custom', path: ['capture'], message: 'une page client publiée doit avoir une capture ou un chiffre' });
       }
       if (p.statut === 'publie' && !p.phrase) {
         ctx.addIssue({ code: 'custom', path: ['phrase'], message: 'une page publiée doit avoir sa phrase' });
