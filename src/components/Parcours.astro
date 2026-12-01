@@ -5,12 +5,13 @@ import { pages, type Projet } from '../lib/projets';
 interface Props { projets: Projet[] }
 // A line links to its project page only when that page is built: drafts never are in production.
 const built = new Set(pages(Astro.props.projets).map(p => p.id));
-const lists: [string, Etape[]][] = [['Pro', PRO], ['Études', ETUDES]];
+const lists: [string, Etape[]][] = [['Professionnel', PRO], ['Études', ETUDES]];
+const href = (e: Etape) => (e.projet && built.has(e.projet) ? `/projets/${e.projet}/` : e.url);
 ---
 <section id="parcours">
   <div class="wrap">
     <p class="label">Parcours</p>
-    <h2>De Brétigny à Nantes</h2>
+    <h2>Mon parcours</h2>
     <div class="parcours">
       {lists.map(([titre, etapes]) => (
         <div>
@@ -18,7 +19,8 @@ const lists: [string, Etape[]][] = [['Pro', PRO], ['Études', ETUDES]];
           <ul>
             {etapes.map(e => {
               const inner = <><span class="en">{e.nom}</span><span class="et">{e.titre}</span><span class="ep">{e.periode}</span></>;
-              return <li>{e.projet && built.has(e.projet) ? <a href={`/projets/${e.projet}/`}>{inner}<span class="arr">↗</span></a> : inner}</li>;
+              const to = href(e);
+              return <li>{to ? <a href={to}>{inner}<span class="arr">↗</span></a> : inner}</li>;
             })}
           </ul>
         </div>

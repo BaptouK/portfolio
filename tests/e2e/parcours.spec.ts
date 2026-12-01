@@ -273,6 +273,24 @@ test('hovering a software row speaks its colour and steps the arrow aside', asyn
   expect(transform).toBe('matrix(1, 0, 0, 1, 6, -6)');
 });
 
+test('a linked parcours line fills on hover and steps its arrow aside; the lycée stays still', async ({ page }) => {
+  await page.goto('/');
+  const card = page.locator('#parcours li > a').first();
+  const before = await card.evaluate(a => getComputedStyle(a).backgroundColor);
+  await card.hover();
+  await page.waitForTimeout(300);
+  const [bg, transform, surface] = await card.evaluate(a => [
+    getComputedStyle(a).backgroundColor,
+    getComputedStyle(a.querySelector('.arr')!).transform,
+    getComputedStyle(document.documentElement).getPropertyValue('--surface').trim(),
+  ]);
+  expect(bg).not.toBe(before);
+  expect(surface).not.toBe('');
+  expect(transform).toBe('matrix(1, 0, 0, 1, 6, -6)');
+  const lycee = page.locator('#parcours li', { hasText: 'Lycée' });
+  await expect(lycee.locator('a')).toHaveCount(0);
+});
+
 test('each section label carries a touch of cobalt, in both themes', async ({ page }) => {
   for (const scheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: scheme });

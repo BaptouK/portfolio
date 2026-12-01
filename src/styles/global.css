@@ -86,18 +86,23 @@ h2 { font: 700 2.1rem/1.1 var(--f-text); letter-spacing: -.03em; margin: 0 0 32p
 .procard .more { font-weight: 600; font-size: .92rem; display: inline-flex; gap: 8px; align-items: center; }
 .procard:hover .arr { transform: translateX(4px); }
 
-/* Parcours: two short lists side by side, work then school (journal da 2026-12-01). */
+/* Parcours: two short lists side by side, work then school (regles/06 §2 sexies). */
 .parcours { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; }
 .parcours h3 { margin: 0 0 4px; font-weight: 600; font-size: .72rem; line-height: 1.2; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .parcours ul { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
 .parcours li { border-top: 1px solid var(--line); }
 .parcours li > a, .parcours li:not(:has(> a)) { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; padding: 18px 0; text-decoration: none; }
+/* A linked line is a card: on hover it fills with the surface tone, inset so the text stays on
+   the column edge, and its arrow steps aside like the project rows. A line without a link (the
+   lycée) has no arrow and does not react, so the difference reads at a glance. */
+.parcours li > a { margin: 0 -16px; padding: 18px 16px; border-radius: var(--radius); transition: background-color 150ms ease, transform 100ms ease-out; }
+.parcours li > a:hover, .parcours li > a:focus-visible { background: var(--surface); }
 .parcours .en { font-weight: 700; font-size: 1.25rem; letter-spacing: -.03em; line-height: 1.25; }
 .parcours .et { grid-column: 1; }
 .parcours .ep { grid-column: 1; color: var(--muted); font-size: .9rem; }
 .parcours .arr { grid-column: 2; grid-row: 1; }
-.parcours li > a { transition: transform 100ms ease-out; }
 .parcours li > a:active { transform: scale(.99); }
+.parcours .arr { color: var(--muted); }
 .parcours li > a:hover .en { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: var(--perso); }
 .parcours li > a:hover .arr { transform: translate(6px, -6px); color: var(--perso-text); }
 

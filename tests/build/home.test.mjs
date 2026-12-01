@@ -106,11 +106,11 @@ test('"Mes technologies" lists the tool logos, each one named, between projects 
   assert.ok(h.indexOf('id="projets"') < h.indexOf('id="technos"') && h.indexOf('id="technos"') < h.indexOf('id="contact"'));
 });
 
-test('"Parcours" sits after the missions: a work list, then a school list, from the CV', async () => {
+test('"Mon parcours" sits after the missions: a work list, then a school list, from the CV', async () => {
   const h = await readPage('/');
   const block = h.match(/<section id="parcours">([\s\S]*?)<\/section>/)?.[1] ?? '';
-  assert.match(block, /<p class="label">Parcours<\/p>/);
-  assert.deepEqual(texts(block, /<h3[^>]*>([^<]+)<\/h3>/g), ['Pro', 'Études']);
+  assert.match(block, /<p class="label">Parcours<\/p>\s*<h2>Mon parcours<\/h2>/);
+  assert.deepEqual(texts(block, /<h3[^>]*>([^<]+)<\/h3>/g), ['Professionnel', 'Études']);
   assert.deepEqual(texts(block, /<span class="en"[^>]*>([^<]+)<\/span>/g).map(t => t.replace('&#39;', "'")), [
     'Netir', '97immo', 'Sup de Vinci, Nantes', 'CCNA1, Cisco', "Lycée Jeanne d'Arc, Brétigny-sur-Orge",
   ]);
@@ -129,4 +129,15 @@ test('a parcours line links to its project page only when that page is published
   for (const id of ['netir', '97immo']) {
     assert.equal(block.includes(`href="/projets/${id}/"`), published.has(id), id);
   }
+});
+
+test('school and certification lines link out, the lycée does not', async () => {
+  const h = await readPage('/');
+  const block = h.match(/<section id="parcours">([\s\S]*?)<\/section>/)?.[1] ?? '';
+  const items = [...block.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map(m => m[1]);
+  const item = name => items.find(i => i.includes(name)) ?? '';
+  assert.match(item('Sup de Vinci'), /<a href="https:\/\/www\.supdevinci\.fr\/"/);
+  assert.match(item('CCNA1'), /<a href="https:\/\/www\.netacad\.com\/courses\/ccna-introduction-networks"/);
+  assert.doesNotMatch(item('Lycée'), /<a /);
+  assert.doesNotMatch(item('Lycée'), /class="arr"/);
 });
