@@ -7,6 +7,7 @@ import ProjectRow from '../components/ProjectRow.astro';
 import CopyEmail from '../components/CopyEmail.astro';
 import Mark from '../components/Mark.astro';
 import Technos from '../components/Technos.astro';
+import Parcours from '../components/Parcours.astro';
 import { token } from '../lib/tokens';
 import { getProjets, pro, logiciels, aussi } from '../lib/projets';
 import { CONTACT, DISPONIBLE } from '../config';
@@ -54,6 +55,8 @@ const others = aussi(all);
         </div>
       </section>
     )}
+
+    <Parcours projets={all} />
 
     <section id="projets">
       <div class="wrap">

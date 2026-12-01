@@ -105,3 +105,28 @@ test('"Mes technologies" lists the tool logos, each one named, between projects 
   assert.doesNotMatch(block, /<h3/);
   assert.ok(h.indexOf('id="projets"') < h.indexOf('id="technos"') && h.indexOf('id="technos"') < h.indexOf('id="contact"'));
 });
+
+test('"Parcours" sits after the missions: a work list, then a school list, from the CV', async () => {
+  const h = await readPage('/');
+  const block = h.match(/<section id="parcours">([\s\S]*?)<\/section>/)?.[1] ?? '';
+  assert.match(block, /<p class="label">Parcours<\/p>/);
+  assert.deepEqual(texts(block, /<h3[^>]*>([^<]+)<\/h3>/g), ['Pro', 'Études']);
+  assert.deepEqual(texts(block, /<span class="en"[^>]*>([^<]+)<\/span>/g).map(t => t.replace('&#39;', "'")), [
+    'Netir', '97immo', 'Sup de Vinci, Nantes', 'CCNA1, Cisco', "Lycée Jeanne d'Arc, Brétigny-sur-Orge",
+  ]);
+  assert.match(block, /mention assez bien/);
+  assert.doesNotMatch(block, /Phénix/);
+  // Right after the hero, or after "Missions" once a pro page is published.
+  const before = /id="pro"/.test(h) ? 'id="pro"' : 'class="hero"';
+  assert.ok(h.indexOf(before) < h.indexOf('id="parcours"') && h.indexOf('id="parcours"') < h.indexOf('id="projets"'));
+  assert.match(h, /<a href="\/#parcours">Parcours<\/a>/);
+});
+
+test('a parcours line links to its project page only when that page is published', async () => {
+  const h = await readPage('/');
+  const block = h.match(/<section id="parcours">([\s\S]*?)<\/section>/)?.[1] ?? '';
+  const published = new Set(projets().filter(p => p.statut === 'publie').map(p => p.id));
+  for (const id of ['netir', '97immo']) {
+    assert.equal(block.includes(`href="/projets/${id}/"`), published.has(id), id);
+  }
+});

@@ -86,6 +86,21 @@ h2 { font: 700 2.1rem/1.1 var(--f-text); letter-spacing: -.03em; margin: 0 0 32p
 .procard .more { font-weight: 600; font-size: .92rem; display: inline-flex; gap: 8px; align-items: center; }
 .procard:hover .arr { transform: translateX(4px); }
 
+/* Parcours: two short lists side by side, work then school (journal da 2026-12-01). */
+.parcours { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; }
+.parcours h3 { margin: 0 0 4px; font-weight: 600; font-size: .72rem; line-height: 1.2; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.parcours ul { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+.parcours li { border-top: 1px solid var(--line); }
+.parcours li > a, .parcours li:not(:has(> a)) { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; padding: 18px 0; text-decoration: none; }
+.parcours .en { font-weight: 700; font-size: 1.25rem; letter-spacing: -.03em; line-height: 1.25; }
+.parcours .et { grid-column: 1; }
+.parcours .ep { grid-column: 1; color: var(--muted); font-size: .9rem; }
+.parcours .arr { grid-column: 2; grid-row: 1; }
+.parcours li > a { transition: transform 100ms ease-out; }
+.parcours li > a:active { transform: scale(.99); }
+.parcours li > a:hover .en { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: var(--perso); }
+.parcours li > a:hover .arr { transform: translate(6px, -6px); color: var(--perso-text); }
+
 /* Software index */
 /* --c: the project's colour adjusted for the current theme (set per row by ProjectRow.astro). */
 .row { --c: var(--cl); position: relative; display: grid; grid-template-columns: 56px minmax(140px, 1.1fr) 2fr 70px 24px; gap: 24px; align-items: center; padding: 22px 0; border-top: 1px solid var(--line); text-decoration: none; }
@@ -140,7 +155,7 @@ footer { padding: 28px 0 40px; color: var(--muted); font-size: .85rem; }
   nav.top ul { gap: 12px; }
   .hero { padding: 64px 0 56px; }
   section { padding: 56px 0; }
-  .hero-grid, .pro, .contact, .sign { grid-template-columns: 1fr; }
+  .hero-grid, .pro, .parcours, .contact, .sign { grid-template-columns: 1fr; }
   .sign { gap: 24px; padding-top: 48px; }
   /* No photo on a phone: the name opens the page (regles/06 §5). */
   .hero-grid .photo { display: none; }

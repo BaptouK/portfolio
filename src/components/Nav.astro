@@ -11,6 +11,7 @@ const { hasPro } = Astro.props;
     <a class="brand" href="/"><Mark color={token('--perso')} size={24} />Baptiste Dupuis</a>
     <ul>
       {hasPro && <li><a href="/#pro">Missions</a></li>}
+      <li><a href="/#parcours">Parcours</a></li>
       <li><a href="/#projets">Projets</a></li>
       <li><a href={CONTACT.cv}>CV</a></li>
       <li class="th">
